@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-10T08:27:32+00:00",
+  "model": "scripted",
+  "marker": "pcmind-2b5461e1",
+  "expected_color": "ochre",
+  "steps": [
+    {
+      "bot": "writer",
+      "context_loaded": true,
+      "context_reached_model": true,
+      "recall_reached_model": false,
+      "calls": [
+        {
+          "tool": "remember_fact",
+          "args": {
+            "title": "Pipecat MIND check pcmind-2b5461e1",
+            "fact": "Test memory written by a Pipecat voice bot through MIND's REST API. Marker pcmind-2b5461e1. The favorite color for marker pcmind-2b5461e1 is ochre."
+          }
+        }
+      ],
+      "results": [
+        {
+          "chars": 60,
+          "marker_found": false
+        }
+      ],
+      "final": "Saved. I'll remember that.",
+      "session_saved": true
+    },
+    {
+      "bot": "reader attempt 1",
+      "context_loaded": true,
+      "context_reached_model": true,
+      "recall_reached_model": true,
+      "calls": [
+        {
+          "tool": "recall",
+          "args": {
+            "question": "favorite color for marker pcmind-2b5461e1"
+          }
+        }
+      ],
+      "results": [
+        {
+          "chars": 3665,
+          "marker_found": true
+        }
+      ],
+      "final": "The favorite color for marker pcmind-2b5461e1 is ochre.",
+      "session_saved": true
+    }
+  ],
+  "cleanup": "deleted 3 entries, search confirms gone",
+  "result": {
+    "pass": true,
+    "reason": "reader recalled the right color from MIND"
+  }
+}

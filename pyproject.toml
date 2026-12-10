@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mind-pipecat"
+version = "0.1.0"
+description = "Persistent MIND memory for Pipecat voice agents: per-turn recall, conversation saving, remember/recall tools and MCP."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+keywords = ["pipecat", "voice-ai", "memory", "agent-memory", "mind", "llm"]
+dependencies = [
+    "pipecat-ai>=1.18,<2",
+]
+
+[project.optional-dependencies]
+mcp = ["pipecat-ai[mcp]>=1.18,<2"]
+test = ["pytest", "pytest-asyncio", "pipecat-ai[mcp]>=1.18,<2"]
+
+[project.urls]
+Homepage = "https://m-i-n-d.ai"
+Source = "https://github.com/theastraway/mind-pipecat"
+
+[tool.setuptools]
+packages = ["mind_pipecat", "mind_check"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
