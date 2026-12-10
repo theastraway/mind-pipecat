@@ -9,7 +9,9 @@ A voice bot forgets everything when the call ends. With `mind-pipecat` it:
 - **saves the conversation.** When the call ends, the conversation is saved as one private MIND entry (or one entry per exchange).
 - **remembers facts on request.** The `remember_fact` and `recall` tools let the LLM save and look up facts itself.
 
-It is one `FrameProcessor` and works with any STT, LLM, TTS and transport Pipecat supports. Python 3.11+ and `pipecat-ai` 1.18+.
+It is one `FrameProcessor` and works with any STT, LLM, TTS and transport Pipecat supports. Python 3.11+ and `pipecat-ai` 1.18+. Tested with Pipecat v1.18.0 on Python 3.11, 3.12 and 3.13.
+
+Maintained by [Astra AI](https://github.com/theastraway), the company behind MIND.
 
 ## Quickstart
 
