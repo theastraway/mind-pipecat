@@ -131,7 +131,7 @@ pytest -q                      # real Pipecat pipelines against a local fake MIN
 MIND_API_KEY=mind_... python -m mind_check.check
 ```
 
-`mind_check` runs the whole path against real MIND with a scripted LLM service (no LLM key, no cost), through a real pipeline: user aggregator, `MindMemoryService`, LLM, assistant aggregator.
+Run these from a clone of this repo: `mind_check` is a repo-only harness and is not shipped in the PyPI wheel. It runs the whole path against real MIND with a scripted LLM service (no LLM key, no cost), through a real pipeline: user aggregator, `MindMemoryService`, LLM, assistant aggregator.
 
 1. A writer bot saves a fact with a random marker through `remember_fact`. Its conversation is saved when the pipeline ends.
 2. A fresh reader bot, with no shared history, must get the session context and the per-turn recall in its LLM context, and must answer the right fact from `recall`.
@@ -142,3 +142,10 @@ CI runs the tests on Python 3.11, 3.12 and 3.13, then the live check against a M
 ## License
 
 MIT
+
+## Release
+
+Releases are published to PyPI from a maintainer's machine, not from GitHub Actions (Actions is turned off on theastraway repos).
+
+1. Bump the version and merge to `main`.
+2. Run `~/.claude/scripts/pypi-publish-all.sh mind-pipecat` on the release Mac. It builds the sdist and wheel, runs `twine check --strict`, uploads with an account-scoped PyPI API token, and confirms the new version on PyPI. A version already on PyPI is skipped.
