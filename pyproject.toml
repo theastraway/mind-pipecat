@@ -23,7 +23,7 @@ Homepage = "https://m-i-n-d.ai"
 Source = "https://github.com/theastraway/mind-pipecat"
 
 [tool.setuptools]
-packages = ["mind_pipecat", "mind_check"]
+packages = ["mind_pipecat"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
